@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css">
+        <link rel="stylesheet" href="css/qgis2web.css">
+        <link rel="stylesheet" href="css/leaflet-search.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        .leaflet-tooltip {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            color: #334155 !important;
+            font-size: 9.5px !important;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+            text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 0 1px 2px rgba(0,0,0,0.2) !important;
+            white-space: nowrap !important;
+            pointer-events: none !important;
+        }
+        .leaflet-tooltip:before {
+            display: none !important;
+        }
+        .css_Jepara_Kecamatan_1, .label-kecamatan {
+            display: none !important;
+        }
+        .css_Titik_Wisata_Pantai_6, .label-pantai {
+            color: #16323B !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+            text-shadow: 1.5px 1.5px 0 #fff, -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 0 1px 2px rgba(0,0,0,0.25) !important;
+            letter-spacing: 0.2px !important;
+            white-space: nowrap !important;
+        }
+        </style>
+        <title>WebGIS Aksesibilitas Wisata Pesisir Jepara</title>
+    </head>
+    <body>
+        <div id="map">
+        </div>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="js/leaflet-search.js"></script>
+        <script src="data/Jepara_Kecamatan_1.js"></script>
+        <script src="data/Jepara_Jalan_Clean_2.js"></script>
+        <script src="data/Tingkat_Aksesibilitas_3.js"></script>
+        <script src="data/Jepara_GarisPantai_Clean_4.js"></script>
+        <script src="data/Jepara_Jalan_Buffer_5.js"></script>
+        <script src="data/Titik_Wisata_Pantai_6.js"></script>
+        <script>
+        var map = L.map('map', {
+            zoomControl:true, maxZoom:28, minZoom:1
+        }).fitBounds([[-6.73618851813,110.490807492],[-6.37711090837,111.026066195]]);
+        var hash = new L.Hash(map);
+        map.attributionControl.addAttribution('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a>');
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+        }
+        var overlay_OpenStreetMap_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            opacity: 1.0
+        });
+        overlay_OpenStreetMap_0.addTo(map);
+        map.addLayer(overlay_OpenStreetMap_0);
+        function pop_Jepara_Kecamatan_1(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? Autolinker.link(String(feature.properties['OBJECTID'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMOBJ'] !== null ? Autolinker.link(String(feature.properties['NAMOBJ'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['REMARK'] !== null ? Autolinker.link(String(feature.properties['REMARK'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WADMKC'] !== null ? Autolinker.link(String(feature.properties['WADMKC'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WADMKK'] !== null ? Autolinker.link(String(feature.properties['WADMKK'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WADMPR'] !== null ? Autolinker.link(String(feature.properties['WADMPR'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SHAPE_Leng'] !== null ? Autolinker.link(String(feature.properties['SHAPE_Leng'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SHAPE_Area'] !== null ? Autolinker.link(String(feature.properties['SHAPE_Area'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Luas_Km2'] !== null ? Autolinker.link(String(feature.properties['Luas_Km2'])) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_Jepara_Kecamatan_1_0(feature) {
+            switch(String(feature.properties['WADMKC'])) {
+                case 'Bangsri':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Batealit':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Donorojo':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(90,131,82,0.694118)',
+            }
+                    break;
+                case 'Jepara':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(25,108,223,0.694118)',
+            }
+                    break;
+                case 'Kalinyamatan':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Karimunjawa':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Kedung':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Keling':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Kembang':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Mayong':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Mlonggo':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(123,209,25,0.694118)',
+            }
+                    break;
+                case 'Nalumsari':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Pakis Aji':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Pecangaan':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Tahunan':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                case 'Welahan':
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+                default:
+                    return {
+                pane: 'pane_Jepara_Kecamatan_1',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.694118)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(168,169,172,0.694118)',
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Jepara_Kecamatan_1');
+        map.getPane('pane_Jepara_Kecamatan_1').style.zIndex = 401;
+        map.getPane('pane_Jepara_Kecamatan_1').style['mix-blend-mode'] = 'normal';
+        var layer_Jepara_Kecamatan_1 = new L.geoJson(json_Jepara_Kecamatan_1, {
+            attribution: '<a href=""></a>',
+            interactive: false,
+            pane: 'pane_Jepara_Kecamatan_1',
+            style: style_Jepara_Kecamatan_1_0,
+        });
+        bounds_group.addLayer(layer_Jepara_Kecamatan_1);
+        map.addLayer(layer_Jepara_Kecamatan_1);
+        function pop_Jepara_Jalan_Clean_2(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? Autolinker.link(String(feature.properties['OBJECTID'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMOBJ'] !== null ? Autolinker.link(String(feature.properties['NAMOBJ'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FCODE'] !== null ? Autolinker.link(String(feature.properties['FCODE'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['REMARK'] !== null ? Autolinker.link(String(feature.properties['REMARK'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['METADATA'] !== null ? Autolinker.link(String(feature.properties['METADATA'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SRS_ID'] !== null ? Autolinker.link(String(feature.properties['SRS_ID'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ARHRJL'] !== null ? Autolinker.link(String(feature.properties['ARHRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['AUTRJL'] !== null ? Autolinker.link(String(feature.properties['AUTRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FGSRJL'] !== null ? Autolinker.link(String(feature.properties['FGSRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JARRJL'] !== null ? Autolinker.link(String(feature.properties['JARRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JPARJL'] !== null ? Autolinker.link(String(feature.properties['JPARJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLLRJL'] !== null ? Autolinker.link(String(feature.properties['KLLRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KONRJL'] !== null ? Autolinker.link(String(feature.properties['KONRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KPMSTR'] !== null ? Autolinker.link(String(feature.properties['KPMSTR'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKONOF'] !== null ? Autolinker.link(String(feature.properties['LKONOF'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKSBSP'] !== null ? Autolinker.link(String(feature.properties['LKSBSP'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKSRTA'] !== null ? Autolinker.link(String(feature.properties['LKSRTA'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LLHRRT'] !== null ? Autolinker.link(String(feature.properties['LLHRRT'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LOCRJL'] !== null ? Autolinker.link(String(feature.properties['LOCRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LBRBHJ'] !== null ? Autolinker.link(String(feature.properties['LBRBHJ'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LBRJLN'] !== null ? Autolinker.link(String(feature.properties['LBRJLN'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MATRJL'] !== null ? Autolinker.link(String(feature.properties['MATRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MEDRJL'] !== null ? Autolinker.link(String(feature.properties['MEDRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SPCRJL'] !== null ? Autolinker.link(String(feature.properties['SPCRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['STARJL'] !== null ? Autolinker.link(String(feature.properties['STARJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TOLRJL'] !== null ? Autolinker.link(String(feature.properties['TOLRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['UTKRJL'] !== null ? Autolinker.link(String(feature.properties['UTKRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['VLCPRT'] !== null ? Autolinker.link(String(feature.properties['VLCPRT'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WLYRJL'] !== null ? Autolinker.link(String(feature.properties['WLYRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TGL_SK'] !== null ? Autolinker.link(String(feature.properties['TGL_SK'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JLNLYG'] !== null ? Autolinker.link(String(feature.properties['JLNLYG'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLSRJL'] !== null ? Autolinker.link(String(feature.properties['KLSRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SHAPE_Leng'] !== null ? Autolinker.link(String(feature.properties['SHAPE_Leng'])) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_Jepara_Jalan_Clean_2_0() {
+            return {
+                pane: 'pane_Jepara_Jalan_Clean_2',
+                opacity: 1,
+                color: 'rgba(71,68,137,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+            }
+        }
+        map.createPane('pane_Jepara_Jalan_Clean_2');
+        map.getPane('pane_Jepara_Jalan_Clean_2').style.zIndex = 402;
+        map.getPane('pane_Jepara_Jalan_Clean_2').style['mix-blend-mode'] = 'normal';
+        var layer_Jepara_Jalan_Clean_2 = new L.geoJson(json_Jepara_Jalan_Clean_2, {
+            attribution: '<a href=""></a>',
+            interactive: false,
+            pane: 'pane_Jepara_Jalan_Clean_2',
+            style: style_Jepara_Jalan_Clean_2_0,
+        });
+        bounds_group.addLayer(layer_Jepara_Jalan_Clean_2);
+        map.addLayer(layer_Jepara_Jalan_Clean_2);
+        function pop_Tingkat_Aksesibilitas_3(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id'] !== null ? Autolinker.link(String(feature.properties['id'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Pantai</th>\
+                        <td>' + (feature.properties['Pantai'] !== null ? Autolinker.link(String(feature.properties['Pantai'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Kecamatan</th>\
+                        <td>' + (feature.properties['Kecamatan'] !== null ? Autolinker.link(String(feature.properties['Kecamatan'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Panjang_Ja</th>\
+                        <td>' + (feature.properties['Panjang_Ja'] !== null ? Autolinker.link(String(feature.properties['Panjang_Ja'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Jumlah_Jal</th>\
+                        <td>' + (feature.properties['Jumlah_Jal'] !== null ? Autolinker.link(String(feature.properties['Jumlah_Jal'])) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_Tingkat_Aksesibilitas_3_0(feature) {
+            if (feature.properties['Jumlah_Jal'] >= 65.000000 && feature.properties['Jumlah_Jal'] <= 124.333333 ) {
+                return {
+                pane: 'pane_Tingkat_Aksesibilitas_3',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.5)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,25,28,0.5)',
+            }
+            }
+            if (feature.properties['Jumlah_Jal'] >= 124.333333 && feature.properties['Jumlah_Jal'] <= 183.666667 ) {
+                return {
+                pane: 'pane_Tingkat_Aksesibilitas_3',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.5)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,192,0.5)',
+            }
+            }
+            if (feature.properties['Jumlah_Jal'] >= 183.666667 && feature.properties['Jumlah_Jal'] <= 243.000000 ) {
+                return {
+                pane: 'pane_Tingkat_Aksesibilitas_3',
+                opacity: 1,
+                color: 'rgba(0,0,0,0.5)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(26,150,65,0.5)',
+            }
+            }
+        }
+        map.createPane('pane_Tingkat_Aksesibilitas_3');
+        map.getPane('pane_Tingkat_Aksesibilitas_3').style.zIndex = 403;
+        map.getPane('pane_Tingkat_Aksesibilitas_3').style['mix-blend-mode'] = 'normal';
+        var layer_Tingkat_Aksesibilitas_3 = new L.geoJson(json_Tingkat_Aksesibilitas_3, {
+            attribution: '<a href=""></a>',
+            pane: 'pane_Tingkat_Aksesibilitas_3',
+            onEachFeature: pop_Tingkat_Aksesibilitas_3,
+            style: style_Tingkat_Aksesibilitas_3_0,
+        });
+        bounds_group.addLayer(layer_Tingkat_Aksesibilitas_3);
+        map.addLayer(layer_Tingkat_Aksesibilitas_3);
+        function pop_Jepara_GarisPantai_Clean_4(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? Autolinker.link(String(feature.properties['OBJECTID'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMOBJ'] !== null ? Autolinker.link(String(feature.properties['NAMOBJ'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FCODE'] !== null ? Autolinker.link(String(feature.properties['FCODE'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['REMARK'] !== null ? Autolinker.link(String(feature.properties['REMARK'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['METADATA'] !== null ? Autolinker.link(String(feature.properties['METADATA'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SRS_ID'] !== null ? Autolinker.link(String(feature.properties['SRS_ID'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['DTMVER'] !== null ? Autolinker.link(String(feature.properties['DTMVER'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ELEVAS'] !== null ? Autolinker.link(String(feature.properties['ELEVAS'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KARGPN'] !== null ? Autolinker.link(String(feature.properties['KARGPN'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TIPGPN'] !== null ? Autolinker.link(String(feature.properties['TIPGPN'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KODGPN'] !== null ? Autolinker.link(String(feature.properties['KODGPN'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['THNSBDATA'] !== null ? Autolinker.link(String(feature.properties['THNSBDATA'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SBDATA'] !== null ? Autolinker.link(String(feature.properties['SBDATA'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SKL'] !== null ? Autolinker.link(String(feature.properties['SKL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['THNPBL'] !== null ? Autolinker.link(String(feature.properties['THNPBL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KET'] !== null ? Autolinker.link(String(feature.properties['KET'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Shape_Leng'] !== null ? Autolinker.link(String(feature.properties['Shape_Leng'])) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_Jepara_GarisPantai_Clean_4_0() {
+            return {
+                pane: 'pane_Jepara_GarisPantai_Clean_4',
+                opacity: 1,
+                color: 'rgba(154,99,201,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 2.0,
+                fillOpacity: 0,
+            }
+        }
+        map.createPane('pane_Jepara_GarisPantai_Clean_4');
+        map.getPane('pane_Jepara_GarisPantai_Clean_4').style.zIndex = 404;
+        map.getPane('pane_Jepara_GarisPantai_Clean_4').style['mix-blend-mode'] = 'normal';
+        var layer_Jepara_GarisPantai_Clean_4 = new L.geoJson(json_Jepara_GarisPantai_Clean_4, {
+            attribution: '<a href=""></a>',
+            interactive: false,
+            pane: 'pane_Jepara_GarisPantai_Clean_4',
+            style: style_Jepara_GarisPantai_Clean_4_0,
+        });
+        bounds_group.addLayer(layer_Jepara_GarisPantai_Clean_4);
+        map.addLayer(layer_Jepara_GarisPantai_Clean_4);
+        function pop_Jepara_Jalan_Buffer_5(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['OBJECTID'] !== null ? Autolinker.link(String(feature.properties['OBJECTID'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NAMOBJ'] !== null ? Autolinker.link(String(feature.properties['NAMOBJ'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FCODE'] !== null ? Autolinker.link(String(feature.properties['FCODE'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['REMARK'] !== null ? Autolinker.link(String(feature.properties['REMARK'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['METADATA'] !== null ? Autolinker.link(String(feature.properties['METADATA'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SRS_ID'] !== null ? Autolinker.link(String(feature.properties['SRS_ID'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ARHRJL'] !== null ? Autolinker.link(String(feature.properties['ARHRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['AUTRJL'] !== null ? Autolinker.link(String(feature.properties['AUTRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['FGSRJL'] !== null ? Autolinker.link(String(feature.properties['FGSRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JARRJL'] !== null ? Autolinker.link(String(feature.properties['JARRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JPARJL'] !== null ? Autolinker.link(String(feature.properties['JPARJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLLRJL'] !== null ? Autolinker.link(String(feature.properties['KLLRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KONRJL'] !== null ? Autolinker.link(String(feature.properties['KONRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KPMSTR'] !== null ? Autolinker.link(String(feature.properties['KPMSTR'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKONOF'] !== null ? Autolinker.link(String(feature.properties['LKONOF'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKSBSP'] !== null ? Autolinker.link(String(feature.properties['LKSBSP'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LKSRTA'] !== null ? Autolinker.link(String(feature.properties['LKSRTA'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LLHRRT'] !== null ? Autolinker.link(String(feature.properties['LLHRRT'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LOCRJL'] !== null ? Autolinker.link(String(feature.properties['LOCRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LBRBHJ'] !== null ? Autolinker.link(String(feature.properties['LBRBHJ'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['LBRJLN'] !== null ? Autolinker.link(String(feature.properties['LBRJLN'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MATRJL'] !== null ? Autolinker.link(String(feature.properties['MATRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MEDRJL'] !== null ? Autolinker.link(String(feature.properties['MEDRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SPCRJL'] !== null ? Autolinker.link(String(feature.properties['SPCRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['STARJL'] !== null ? Autolinker.link(String(feature.properties['STARJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TOLRJL'] !== null ? Autolinker.link(String(feature.properties['TOLRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['UTKRJL'] !== null ? Autolinker.link(String(feature.properties['UTKRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['VLCPRT'] !== null ? Autolinker.link(String(feature.properties['VLCPRT'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['WLYRJL'] !== null ? Autolinker.link(String(feature.properties['WLYRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['TGL_SK'] !== null ? Autolinker.link(String(feature.properties['TGL_SK'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JLNLYG'] !== null ? Autolinker.link(String(feature.properties['JLNLYG'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['KLSRJL'] !== null ? Autolinker.link(String(feature.properties['KLSRJL'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SHAPE_Leng'] !== null ? Autolinker.link(String(feature.properties['SHAPE_Leng'])) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_Jepara_Jalan_Buffer_5_0() {
+            return {
+                pane: 'pane_Jepara_Jalan_Buffer_5',
+                opacity: 1,
+                color: 'rgba(120,24,0,1.0)',
+                dashArray: '',
+                lineCap: 'square',
+                lineJoin: 'bevel',
+                weight: 1.0,
+                fillOpacity: 0,
+            }
+        }
+        map.createPane('pane_Jepara_Jalan_Buffer_5');
+        map.getPane('pane_Jepara_Jalan_Buffer_5').style.zIndex = 405;
+        map.getPane('pane_Jepara_Jalan_Buffer_5').style['mix-blend-mode'] = 'normal';
+        var layer_Jepara_Jalan_Buffer_5 = new L.geoJson(json_Jepara_Jalan_Buffer_5, {
+            attribution: '<a href=""></a>',
+            interactive: false,
+            pane: 'pane_Jepara_Jalan_Buffer_5',
+            style: style_Jepara_Jalan_Buffer_5_0,
+        });
+        bounds_group.addLayer(layer_Jepara_Jalan_Buffer_5);
+        map.addLayer(layer_Jepara_Jalan_Buffer_5);
+        function pop_Titik_Wisata_Pantai_6(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id'] !== null ? Autolinker.link(String(feature.properties['id'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Pantai</th>\
+                        <td>' + (feature.properties['Pantai'] !== null ? Autolinker.link(String(feature.properties['Pantai'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">Kecamatan</th>\
+                        <td>' + (feature.properties['Kecamatan'] !== null ? Autolinker.link(String(feature.properties['Kecamatan'])) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_Titik_Wisata_Pantai_6_0() {
+            return {
+                pane: 'pane_Titik_Wisata_Pantai_6',
+                radius: 4.0,
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(246,145,255,1.0)',
+            }
+        }
+        map.createPane('pane_Titik_Wisata_Pantai_6');
+        map.getPane('pane_Titik_Wisata_Pantai_6').style.zIndex = 406;
+        map.getPane('pane_Titik_Wisata_Pantai_6').style['mix-blend-mode'] = 'normal';
+        var layer_Titik_Wisata_Pantai_6 = new L.geoJson(json_Titik_Wisata_Pantai_6, {
+            attribution: '<a href=""></a>',
+            pane: 'pane_Titik_Wisata_Pantai_6',
+            onEachFeature: pop_Titik_Wisata_Pantai_6,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_Titik_Wisata_Pantai_6_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_Titik_Wisata_Pantai_6);
+        map.addLayer(layer_Titik_Wisata_Pantai_6);
+        var baseMaps = {};
+        L.control.layers(baseMaps,{
+            '<img src="legend/Titik_Wisata_Pantai_6.png" /> Titik Wisata Pantai': layer_Titik_Wisata_Pantai_6,
+            'Tingkat Aksesibilitas<br /><table><tr><td style="text-align: center;"><img src="legend/Tingkat_Aksesibilitas_3_65124Rendah0.png" /></td><td> 65 - 124 (Rendah) </td></tr><tr><td style="text-align: center;"><img src="legend/Tingkat_Aksesibilitas_3_124184Sedang1.png" /></td><td> 124 - 184 (Sedang) </td></tr><tr><td style="text-align: center;"><img src="legend/Tingkat_Aksesibilitas_3_184243Tinggi2.png" /></td><td> 184 - 243 (Tinggi)</td></tr></table>': layer_Tingkat_Aksesibilitas_3
+        },{collapsed:false}).addTo(map);
+        setBounds();
+        var i = 0;
+        layer_Titik_Wisata_Pantai_6.eachLayer(function(layer) {
+            var pantaiName = layer.feature.properties['Pantai'];
+            if (pantaiName) {
+                layer.bindTooltip('<div class="label-pantai">' + pantaiName + '</div>', {
+                    permanent: true,
+                    direction: 'top',
+                    offset: [0, -4],
+                    className: 'css_Titik_Wisata_Pantai_6'
+                });
+            }
+            labels.push(layer);
+            totalMarkers += 1;
+            layer.added = true;
+            addLabel(layer, i);
+            i++;
+        });
+        map.addControl(new L.Control.Search({
+            layer: layer_Titik_Wisata_Pantai_6,
+            initial: false,
+            hideMarkerOnCollapse: true,
+            propertyName: 'Pantai'}));
+        resetLabels([layer_Titik_Wisata_Pantai_6]);
+        map.on("zoomend", function(){
+            resetLabels([layer_Titik_Wisata_Pantai_6]);
+        });
+        map.on("layeradd", function(){
+            resetLabels([layer_Titik_Wisata_Pantai_6]);
+        });
+        map.on("layerremove", function(){
+            resetLabels([layer_Titik_Wisata_Pantai_6]);
+        });
+        </script>
+    </body>
+</html>
