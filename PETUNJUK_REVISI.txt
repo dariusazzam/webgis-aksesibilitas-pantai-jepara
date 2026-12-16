@@ -1,0 +1,11 @@
+WEBGIS SENS XI — BUFFER 3.000 METER
+
+Ekstrak ZIP. Isi ZIP adalah root repository. Backup versi lama. Ganti index.html, style.css, script.js dan folder webgis dengan versi ini; hapus folder webgis lama agar data lama tidak tertinggal. Commit/push ke repository GitHub Pages yang sama. Jangan membuat folder bersarang tambahan.
+
+Uji lokal: buka folder dengan VS Code Live Server. Jika file dibuka langsung (file://), basemap OSM sengaja tidak dimuat; peta vektor masih dapat digunakan. Untuk HTTP/HTTPS, basemap mengikuti kebijakan OSM https://operations.osmfoundation.org/policies/tiles/. Jika tile gagal, peta vektor tetap dapat ditampilkan. Akses OSM tidak dijamin. Pencarian dibatasi pada empat destinasi penelitian.
+
+Cek pop-up titik dan buffer: Kartini 249 / 3 / 210.999; Bandengan 76 / 1 / 272.433; Pungkruk 68 / 1 / 7.130; Benteng Portugis 69 / 1 / 22.156. Filter tinggi 1, sedang 0, rendah 3. Radius 3.000 meter dalam EPSG:32749. Equal Interval 60,33; kelas 68–128, 129–188, 189–249.
+
+Layer garis pantai ekspor kosong, tidak ditampilkan sebagai layer tersendiri. Garis batas darat mengikuti poligon administrasi. Data kunjungan mengikuti dokumen penelitian; tahun jaringan jalan belum dipastikan. Skor relatif bukan aksesibilitas perjalanan aktual.
+
+Ambil screenshot WebGIS setelah publikasi sebagai Gambar 2 artikel. ZIP ini belum diunggah ke GitHub.

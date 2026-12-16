@@ -1,414 +1,352 @@
 <!DOCTYPE html>
+
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kajian Sistem Informasi Geografis: Analisis Aksesibilitas Spasial Jaringan Jalan terhadap Volume Kunjungan Wisatawan Pesisir di Kabupaten Jepara.">
-  <title>Aksesibilitas Spasial Wisata Pesisir Jepara • SIG</title>
-
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="./style.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Kajian Sistem Informasi Geografis: Analisis Aksesibilitas Spasial Jaringan Jalan terhadap Volume Kunjungan Wisatawan Pesisir di Kabupaten Jepara." name="description"/>
+<title>Aksesibilitas Spasial Wisata Pesisir Jepara • SIG</title>
+<!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Stylesheet -->
+<link href="./style.css" rel="stylesheet"/>
 </head>
 <body>
-
-  <!-- ===================================================================
+<!-- ===================================================================
        1. STICKY NAVBAR
        =================================================================== -->
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a href="#beranda" class="brand-wrapper" title="Kembali ke Beranda">
-        <div class="brand-symbol">SIG</div>
-        <div class="brand-info">
-          <span class="brand-title">SIG PESISIR JEPARA</span>
-          <span class="brand-subtitle">KABUPATEN JEPARA • JAWA TENGAH</span>
-        </div>
-      </a>
-
-      <button class="nav-mobile-toggle" id="mobile-menu-btn" aria-label="Toggle navigasi">
+<header class="navbar">
+<div class="container navbar-inner">
+<a class="brand-wrapper" href="#beranda" title="Kembali ke Beranda">
+<div class="brand-symbol">SIG</div>
+<div class="brand-info">
+<span class="brand-title">SIG PESISIR JEPARA</span>
+<span class="brand-subtitle">KABUPATEN JEPARA • JAWA TENGAH</span>
+</div>
+</a>
+<button aria-label="Toggle navigasi" class="nav-mobile-toggle" id="mobile-menu-btn">
         ☰
       </button>
-
-      <nav>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
-          <li><a href="#peta-interaktif" class="nav-link">Peta Interaktif</a></li>
-          <li><a href="#analisis-data" class="nav-link">Analisis & Anomali</a></li>
-          <li><a href="#metodologi" class="nav-link">Metodologi</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- ===================================================================
+<nav>
+<ul class="nav-links" id="nav-links">
+<li><a class="nav-link active" href="#beranda">Beranda</a></li>
+<li><a class="nav-link" href="#peta-interaktif">Peta Interaktif</a></li>
+<li><a class="nav-link" href="#analisis-data">Analisis &amp; Anomali</a></li>
+<li><a class="nav-link" href="#metodologi">Metodologi</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main>
+<!-- ===================================================================
          2. HERO SECTION (#beranda)
          =================================================================== -->
-    <section id="beranda" class="hero-section">
-      <div class="container">
-        <div class="hero-grid">
-          <!-- Kolom Teks Kiri (60%) -->
-          <div class="hero-content">
-            <div class="hero-meta-tag">
-              SPATIAL BUFFER ANALYSIS • 3.000 METER
-            </div>
-            <h1 class="hero-title">
-              Aksesibilitas Spasial Jaringan Jalan & Volume Kunjungan Wisata Pesisir Jepara
+<section class="hero-section" id="beranda">
+<div class="container">
+<div class="hero-grid">
+<!-- Kolom Teks Kiri (60%) -->
+<div class="hero-content">
+<div class="hero-meta-tag">SPATIAL BUFFER ANALYSIS • 3.000 M</div>
+<h1 class="hero-title">
+              Aksesibilitas Spasial Jaringan Jalan &amp; Volume Kunjungan Wisata Pesisir Jepara
             </h1>
-            <p class="hero-subtitle">
-              Pemetaan kerapatan segmen jalan dalam radius buffer 3 km serta analisis korelasi spasial terhadap tingkat kunjungan wisatawan pada koridor pesisir Kabupaten Jepara.
-            </p>
-            <div class="hero-actions">
-              <a href="#peta-interaktif" class="btn btn-primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+<p class="hero-subtitle">Pemetaan jumlah segmen jalan dalam radius 3.000 meter dan perbandingan deskriptif dengan kunjungan wisatawan tahun 2024 pada empat destinasi pesisir Kabupaten Jepara.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#peta-interaktif">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" x2="8" y1="2" y2="18"></line><line x1="16" x2="16" y1="6" y2="22"></line></svg>
                 Eksplorasi Peta Digital
               </a>
-              <a href="#analisis-data" class="btn btn-secondary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+<a class="btn btn-secondary" href="#analisis-data">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
                 Lihat Temuan Anomali
               </a>
-            </div>
-          </div>
-
-          <!-- Kolom Kartu Ringkasan Kanan (40%) -->
-          <aside class="spec-sheet-card" aria-label="Parameter Kajian Spasial">
-            <div class="spec-sheet-header">
-              <span class="spec-sheet-title">Parameter Kajian</span>
-              <span class="spec-code">DOC.REF: SIG-JPR-2024</span>
-            </div>
-            
-            <div class="spec-list">
-              <div class="spec-item">
-                <span class="spec-label">Radius Buffer</span>
-                <span class="spec-value">3.000 Meter (Fixed Distance)</span>
-              </div>
-              <div class="spec-item">
-                <span class="spec-label">Metode Klasifikasi</span>
-                <span class="spec-value">Equal Interval (3 Kelas Aksesibilitas)</span>
-              </div>
-              <div class="spec-item">
-                <span class="spec-label">Cakupan Wilayah</span>
-                <span class="spec-value">Kec. Jepara, Mlonggo, Donorojo</span>
-              </div>
-              <div class="spec-item">
-                <span class="spec-label">Basis Data & Validasi</span>
-                <span class="spec-value">BPS Jepara & RTRW No. 4/2023</span>
-              </div>
-            </div>
-
-            <div class="spec-note">
-              <strong>Catatan Kartografis:</strong> Mengukur konektivitas sirkulasi lokal terhadap titik simpul destinasi wisata bahari unggulan di pesisir utara dan barat Jepara.
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
+</div>
+</div>
+<!-- Kolom Kartu Ringkasan Kanan (40%) -->
+<aside aria-label="Parameter Kajian Spasial" class="spec-sheet-card">
+<div class="spec-sheet-header">
+<span class="spec-sheet-title">Parameter Kajian</span>
+<span class="spec-code">DOC.REF: SIG-JPR-2024</span>
+</div>
+<div class="spec-list">
+<div class="spec-item">
+<span class="spec-label">Radius Buffer</span>
+<span class="spec-value">3.000 m (EPSG:32749)</span>
+</div>
+<div class="spec-item">
+<span class="spec-label">Metode Klasifikasi</span>
+<span class="spec-value">Equal Interval (3 Kelas Aksesibilitas)</span>
+</div>
+<div class="spec-item">
+<span class="spec-label">Cakupan Wilayah</span>
+<span class="spec-value">Kec. Jepara, Mlonggo, Donorojo</span>
+</div>
+<div class="spec-item">
+<span class="spec-label">Sumber Data</span>
+<span class="spec-value">Ina-Geoportal BIG &amp; BPS Jepara 2024</span>
+</div>
+</div>
+<div class="spec-note">Catatan: skor ordinal 1–3 menunjukkan ketersediaan relatif segmen jalan, bukan aksesibilitas perjalanan aktual.</div>
+</aside>
+</div>
+</div>
+</section>
+<!-- ===================================================================
          3. SECTION PETA DIGITAL INTERAKTIF (#peta-interaktif)
          =================================================================== -->
-    <section id="peta-interaktif" class="section-wrapper">
-      <div class="container">
-        <div class="section-header-block">
-          <span class="section-pretitle">Modul WebGIS Interaktif</span>
-          <h2 class="section-title">Peta Digital Interaktif (WebGIS)</h2>
-          <p class="section-instruction">
+<section class="section-wrapper" id="peta-interaktif">
+<div class="container">
+<div class="section-header-block">
+<span class="section-pretitle">Modul WebGIS Interaktif</span>
+<h2 class="section-title">Peta Digital Interaktif (WebGIS)</h2>
+<p class="section-instruction">
             Klik pada area lingkaran buffer atau titik pantai di dalam peta untuk melihat atribut jumlah segmen jalan dan klasifikasi aksesibilitas.
           </p>
-        </div>
-
-        <div class="map-outer-frame">
-          <!-- Bilah Kontrol & Status Atas Frame Peta -->
-          <div class="map-control-bar">
-            <div class="map-status-info">
-              <span class="map-status-item">
-                <span class="map-status-dot"></span>
-                <strong>Status WebGIS:</strong> Aktif
+</div>
+<div class="map-outer-frame">
+<!-- Bilah Kontrol & Status Atas Frame Peta -->
+<div class="map-control-bar">
+<div class="map-status-info">
+<span class="map-status-item">
+<span class="map-status-dot"></span>
+<strong>Status WebGIS:</strong> Aktif
               </span>
-              <span class="map-status-item">
-                <strong>CRS Proyeksi:</strong> EPSG:4326 (WGS 84) / Web Mercator
+<span class="map-status-item">Analisis: EPSG:32749 | Web: EPSG:3857</span>
+<span class="map-status-item">
+<strong>Batas Analisis:</strong> Koridor Pesisir
               </span>
-              <span class="map-status-item">
-                <strong>Batas Analisis:</strong> Koridor Pesisir
-              </span>
-            </div>
-
-            <a href="webgis/index.html" target="_blank" rel="noopener noreferrer" class="btn-open-external" title="Buka tampilan peta penuh di tab terpisah">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+</div>
+<a class="btn-open-external" href="webgis/index.html" rel="noopener noreferrer" target="_blank" title="Buka tampilan peta penuh di tab terpisah">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line></svg>
               Buka Peta di Tab Baru (webgis/index.html)
             </a>
-          </div>
-
-          <!-- Container Iframe WebGIS -->
-          <div class="map-iframe-container">
-            <iframe id="webgis-frame" src="webgis/index.html" width="100%" height="560" frameborder="0" style="border:0;" allowfullscreen title="Peta Interaktif Analisis Aksesibilitas Wisata Pesisir Jepara"></iframe>
-          </div>
-
-          <!-- Bilah Legenda Peta Bawah Frame -->
-          <div class="map-legend-bar">
-            <span class="legend-title">Legenda Layer Spasial:</span>
-            <div class="legend-items">
-              <div class="legend-item">
-                <span class="legend-color-box color-buffer-high"></span>
-                <span>Buffer Aksesibilitas Tinggi (184–243 Segmen)</span>
-              </div>
-              <div class="legend-item">
-                <span class="legend-color-box color-buffer-low"></span>
-                <span>Buffer Aksesibilitas Rendah (65–124 Segmen)</span>
-              </div>
-              <div class="legend-item">
-                <span class="legend-color-box color-roads"></span>
-                <span>Jaringan Jalan (OSM/Bina Marga)</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
+</div>
+<!-- Container Iframe WebGIS -->
+<div class="map-iframe-container">
+<iframe allowfullscreen="" frameborder="0" height="560" id="webgis-frame" src="webgis/index.html" style="border:0;" title="Peta Interaktif Analisis Aksesibilitas Wisata Pesisir Jepara" width="100%"></iframe>
+</div>
+<!-- Bilah Legenda Peta Bawah Frame -->
+<div class="map-legend-bar">
+<span class="legend-title">Legenda Layer Spasial:</span>
+<div class="legend-items">
+<div class="legend-item">
+<span class="legend-color-box color-buffer-high"></span>
+<span>Tinggi (189–249; skor 3)</span>
+</div>
+<div class="legend-item">
+<span class="legend-color-box color-buffer-low"></span>
+<span>Rendah (68–128; skor 1)</span>
+</div>
+<div class="legend-item">
+<span class="legend-color-box color-roads"></span>
+<span>Jaringan jalan (RBI / Ina-Geoportal BIG)</span>
+</div>
+<div class="legend-item"><span class="legend-color-box" style="background:#ffffc0;border:1px solid #aaa"></span><span>Sedang (129–188; skor 2)</span></div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===================================================================
          4. SECTION ANALISIS & TEMUAN ANOMALI (#analisis-data)
          =================================================================== -->
-    <section id="analisis-data" class="section-wrapper">
-      <div class="container">
-        <div class="section-header-block">
-          <span class="section-pretitle">Evaluasi Spasial & Statistik</span>
-          <h2 class="section-title">Analisis & Temuan Anomali Spasial</h2>
-          <p class="section-instruction">
-            Kerapatan segmen jalan tidak selalu berbanding lurus dengan volume kunjungan wisatawan karena dipengaruhi hierarki fungsi jalan (kolektor vs lokal) dan daya tarik destinasi.
-          </p>
-        </div>
-
-        <!-- Kartu Spotlight Temuan Anomali -->
-        <article class="anomaly-card">
-          <div class="anomaly-tag">Temuan Kunci Penyelidikan SIG</div>
-          <h3 class="anomaly-title">Anomali Positif: Pantai Bandengan vs Pantai Kartini</h3>
-          <p class="anomaly-desc">
-            Secara kuantitatif spasial, <strong>Pantai Kartini</strong> mencatatkan kerapatan tertinggi (<strong>243 segmen</strong>) karena berada tepat pada konsentrasi jaringan jalan perkotaan padat. Sebaliknya, <strong>Pantai Bandengan</strong> masuk dalam kelas rendah (hanya <strong>76 segmen</strong>). Namun demikian, data kunjungan BPS menunjukkan Pantai Bandengan konsisten mencatatkan volume wisatawan tertinggi. Hal ini membuktikan bahwa <em>kualitas hierarki jalan (aksesibilitas jalan kolektor primer berlebar standar)</em> serta <em>daya tarik intrinsik objek (pantai pasir putih alami)</em> memiliki bobot elastisitas kunjungan yang lebih dominan daripada sekadar kuantitas percabangan jalan lokal.
-          </p>
-        </article>
-
-        <!-- Bilah Filter Interaktif Tabel -->
-        <div class="table-filter-bar">
-          <div class="filter-buttons" role="group" aria-label="Filter klasifikasi tabel">
-            <button type="button" class="filter-btn active" data-filter="all">Semua Kelas</button>
-            <button type="button" class="filter-btn" data-filter="tinggi">Aksesibilitas Tinggi</button>
-            <button type="button" class="filter-btn" data-filter="rendah">Aksesibilitas Rendah</button>
-          </div>
-          <div class="filter-count-info mono" id="filter-counter">
+<section class="section-wrapper" id="analisis-data">
+<div class="container">
+<div class="section-header-block">
+<span class="section-pretitle">Perbandingan Spasial Deskriptif</span>
+<h2 class="section-title">Analisis &amp; Temuan Anomali Spasial</h2>
+<p class="section-instruction">Jumlah segmen jalan tidak selalu sejalan dengan volume kunjungan. Faktor lain belum diukur; analisis ini bersifat deskriptif.</p>
+</div>
+<!-- Kartu Spotlight Temuan Anomali -->
+<article class="anomaly-card">
+<div class="anomaly-tag">Temuan Kunci Penyelidikan SIG</div>
+<h3 class="anomaly-title">Ketidaksesuaian pola: Pantai Bandengan dan Pantai Kartini</h3>
+<p class="anomaly-desc">Pantai Kartini memiliki 249 segmen dan 210.999 kunjungan. Pantai Bandengan memiliki 76 segmen, tetapi mencatat 272.433 kunjungan pada 2024 (29,12% lebih tinggi). Bandengan memiliki 69,48% lebih sedikit segmen daripada Kartini. Jumlah segmen saja belum cukup menjelaskan pola kunjungan; kondisi jalan dan daya tarik belum diukur.</p>
+</article>
+<!-- Bilah Filter Interaktif Tabel -->
+<div class="table-filter-bar">
+<div aria-label="Filter klasifikasi tabel" class="filter-buttons" role="group">
+<button class="filter-btn active" data-filter="all" type="button">Semua Kelas</button>
+<button class="filter-btn" data-filter="tinggi" type="button">Aksesibilitas Tinggi</button>
+<button class="filter-btn" data-filter="rendah" type="button">Aksesibilitas Rendah</button>
+<button class="filter-btn" data-filter="sedang" type="button">Aksesibilitas Sedang</button></div>
+<div class="filter-count-info mono" id="filter-counter">
             Menampilkan 4 dari 4 objek wisata
           </div>
-        </div>
-
-        <!-- Tabel Data Terstruktur -->
-        <div class="table-responsive-wrapper">
-          <table class="gis-table" id="spatial-data-table">
-            <thead>
-              <tr>
-                <th scope="col" style="width: 50px;">No</th>
-                <th scope="col" style="width: 220px;">Objek Wisata Pesisir</th>
-                <th scope="col" style="width: 150px;">Kecamatan</th>
-                <th scope="col" style="width: 170px;">Jumlah Segmen Jalan</th>
-                <th scope="col" style="width: 180px;">Kelas Aksesibilitas</th>
-                <th scope="col">Karakteristik & Analisis Korelasi</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Baris 1: Pantai Kartini -->
-              <tr data-tier="tinggi">
-                <td class="mono">01</td>
-                <td>
-                  <span class="poi-name">Pantai Kartini</span>
-                  <span class="poi-district">Titik Pesisir Barat</span>
-                </td>
-                <td><span class="mono">Kec. Jepara</span></td>
-                <td><span class="mono"><strong>243 segmen</strong> (184–243)</span></td>
-                <td>
-                  <span class="badge-status badge-high">Tinggi</span>
-                </td>
-                <td>
-                  Terintegrasi jaringan jalan perkotaan padat dan dermaga penyeberangan Karimunjawa, namun tren volume kunjungan rekreasi murni tersaingi oleh Pantai Bandengan.
-                </td>
-              </tr>
-
-              <!-- Baris 2: Pantai Bandengan -->
-              <tr data-tier="rendah">
-                <td class="mono">02</td>
-                <td>
-                  <span class="poi-name">Pantai Bandengan</span>
-                  <span class="poi-district">Pantai Tirta Samudra</span>
-                </td>
-                <td><span class="mono">Kec. Jepara</span></td>
-                <td><span class="mono"><strong>76 segmen</strong> (65–124)</span></td>
-                <td>
-                  <span class="badge-status badge-low">Rendah</span>
-                </td>
-                <td>
-                  <strong>Anomali positif:</strong> Segmen jalan lokal lebih sedikit (76 segmen) di dalam buffer 3 km, namun didukung akses jalan kolektor utama beraspal mulus serta daya tarik bahari tertinggi di Kabupaten Jepara.
-                </td>
-              </tr>
-
-              <!-- Baris 3: Pantai Pungkruk -->
-              <tr data-tier="rendah">
-                <td class="mono">03</td>
-                <td>
-                  <span class="poi-name">Pantai Pungkruk</span>
-                  <span class="poi-district">Desa Mororejo</span>
-                </td>
-                <td><span class="mono">Kec. Mlonggo</span></td>
-                <td><span class="mono"><strong>68 segmen</strong> (65–124)</span></td>
-                <td>
-                  <span class="badge-status badge-low">Rendah</span>
-                </td>
-                <td>
-                  Berada di koridor wisata kuliner pesisir dengan irisan buffer terhadap Pantai Bandengan; memiliki 68 segmen jalan lingkungan bertipe paving dan aspal lokal.
-                </td>
-              </tr>
-
-              <!-- Baris 4: Pantai Benteng Portugis -->
-              <tr data-tier="rendah">
-                <td class="mono">04</td>
-                <td>
-                  <span class="poi-name">Pantai Benteng Portugis</span>
-                  <span class="poi-district">Situs Cagar Budaya & Bahari</span>
-                </td>
-                <td><span class="mono">Kec. Donorojo</span></td>
-                <td><span class="mono"><strong>65 segmen</strong> (65–124)</span></td>
-                <td>
-                  <span class="badge-status badge-low">Rendah</span>
-                </td>
-                <td>
-                  Terletak di pesisir utara Jepara dengan jarak tempuh lebih jauh dari pusat kota; jaringan jalan mencatatkan 65 segmen (terendah) didominasi jalan antar-desa dan kontur perbukitan.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="table-footnote">
-            * Rentang klasifikasi equal interval: Rendah (65–124 segmen), Sedang (125–183 segmen), Tinggi (184–243 segmen). Sumber olahan: Data Vektor QGIS & Disparbud Jepara.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
+</div>
+<!-- Tabel Data Terstruktur -->
+<div class="table-responsive-wrapper">
+<table class="gis-table" id="spatial-data-table">
+<thead>
+<tr>
+<th scope="col" style="width: 50px;">No</th>
+<th scope="col" style="width: 220px;">Objek Wisata Pesisir</th>
+<th scope="col" style="width: 150px;">Kecamatan</th>
+<th scope="col" style="width: 170px;">Jumlah Segmen Jalan</th>
+<th scope="col" style="width: 180px;">Kelas Aksesibilitas</th>
+<th scope="col">Skor relatif</th><th scope="col">Kunjungan 2024</th>
+</tr>
+</thead>
+<tbody>
+<!-- Baris 1: Pantai Kartini -->
+<tr data-tier="tinggi">
+<td class="mono">01</td>
+<td>
+<span class="poi-name">Pantai Kartini</span>
+<span class="poi-district">Titik Pesisir Barat</span>
+</td>
+<td><span class="mono">Kec. Jepara</span></td>
+<td><span class="mono"><strong>249 segmen</strong> (189–249)</span></td>
+<td>
+<span class="badge-status badge-high">Tinggi</span>
+</td>
+<td class="mono">3</td><td>210.999</td>
+</tr>
+<!-- Baris 2: Pantai Bandengan -->
+<tr data-tier="rendah">
+<td class="mono">02</td>
+<td>
+<span class="poi-name">Pantai Bandengan</span>
+<span class="poi-district">Pantai Tirta Samudra</span>
+</td>
+<td><span class="mono">Kec. Jepara</span></td>
+<td><span class="mono"><strong>76 segmen</strong> (68–128)</span></td>
+<td>
+<span class="badge-status badge-low">Rendah</span>
+</td>
+<td class="mono">1</td><td>272.433</td>
+</tr>
+<!-- Baris 3: Pantai Pungkruk -->
+<tr data-tier="rendah">
+<td class="mono">03</td>
+<td>
+<span class="poi-name">Pantai Pungkruk</span>
+<span class="poi-district">Desa Mororejo</span>
+</td>
+<td><span class="mono">Kec. Mlonggo</span></td>
+<td><span class="mono"><strong>68 segmen</strong> (68–128)</span></td>
+<td>
+<span class="badge-status badge-low">Rendah</span>
+</td>
+<td class="mono">1</td><td>7.130</td>
+</tr>
+<!-- Baris 4: Pantai Benteng Portugis -->
+<tr data-tier="rendah">
+<td class="mono">04</td>
+<td>
+<span class="poi-name">Pantai Benteng Portugis</span>
+<span class="poi-district">Situs Cagar Budaya &amp; Bahari</span>
+</td>
+<td><span class="mono">Kec. Donorojo</span></td>
+<td><span class="mono"><strong>69 segmen</strong> (68–128)</span></td>
+<td>
+<span class="badge-status badge-low">Rendah</span>
+</td>
+<td class="mono">1</td><td>22.156</td>
+</tr>
+</tbody>
+</table>
+<div class="table-footnote">Rentang Equal Interval: rendah 68–128 (1), sedang 129–188 (2), tinggi 189–249 (3). Sumber: hasil pengolahan QGIS dan BPS Kabupaten Jepara, data 2024. Tidak ada destinasi pada kelas sedang.</div>
+</div>
+</div>
+</section>
+<!-- ===================================================================
          5. SECTION METODOLOGI & SUMBER DATA (#metodologi)
          =================================================================== -->
-    <section id="metodologi" class="section-wrapper">
-      <div class="container">
-        <div class="section-header-block">
-          <span class="section-pretitle">Alur Kerja Sistem Informasi Geografis</span>
-          <h2 class="section-title">Metodologi & Sumber Data</h2>
-          <p class="section-instruction">
-            Tahapan pemrosesan data spasial dan kuantitatif dari ekstraksi vektor hingga validasi statistik deskriptif.
-          </p>
-        </div>
-
-        <!-- 3 Tahapan Metodologi -->
-        <div class="methodology-grid">
-          <!-- Tahap 1 -->
-          <div class="method-card">
-            <span class="method-step-num">TAHAP 01</span>
-            <h3 class="method-title">Geoprocessing Spasial</h3>
-            <p class="method-desc">
-              Penetapan <em>Fixed Distance Buffer</em> radius 3 km (3.000 meter) pada koordinat centroid tiap objek wisata pesisir, dilanjutkan dengan proses <em>Vector Clip</em> terhadap jaringan jalan darat (OpenStreetMap & Bina Marga PUPR).
-            </p>
-            <div class="method-tools-tag">
-              Tools: QGIS Vector Buffer & Clip
+<section class="section-wrapper" id="metodologi">
+<div class="container">
+<div class="section-header-block">
+<span class="section-pretitle">Alur Kerja Sistem Informasi Geografis</span>
+<h2 class="section-title">Metodologi &amp; Sumber Data</h2>
+<p class="section-instruction">Tahapan pengolahan vektor, klasifikasi ordinal, dan perbandingan deskriptif.</p>
+</div>
+<!-- 3 Tahapan Metodologi -->
+<div class="methodology-grid">
+<!-- Tahap 1 -->
+<div class="method-card">
+<span class="method-step-num">TAHAP 01</span>
+<h3 class="method-title">Geoprocessing Spasial</h3>
+<p class="method-desc">Titik wisata dan jaringan jalan direproyeksi ke WGS 84 / UTM zona 49S (EPSG:32749), kemudian dibentuk buffer 3.000 meter tanpa dissolve. Jaringan jalan diperoleh dari Ina-Geoportal BIG; Clip digunakan untuk visualisasi.</p>
+<div class="method-tools-tag">
+              Tools: QGIS Vector Buffer &amp; Clip
             </div>
-          </div>
-
-          <!-- Tahap 2 -->
-          <div class="method-card">
-            <span class="method-step-num">TAHAP 02</span>
-            <h3 class="method-title">Kuantifikasi & Klasifikasi</h3>
-            <p class="method-desc">
-              Perhitungan statistik jumlah segmen garis dan <em>Sum Line Lengths</em> di dalam masing-masing poligon buffer. Hasil kuantifikasi dibagi ke dalam 3 kelas interval berjarak setara (Equal Interval): Rendah, Sedang, dan Tinggi.
-            </p>
-            <div class="method-tools-tag">
+</div>
+<!-- Tahap 2 -->
+<div class="method-card">
+<span class="method-step-num">TAHAP 02</span>
+<h3 class="method-title">Kuantifikasi &amp; Klasifikasi</h3>
+<p class="method-desc">Sum Line Lengths menghasilkan jumlah fitur garis per poligon. Equal Interval: (249 − 68)/3 = 60,33. Skor rendah = 1, sedang = 2, tinggi = 3. Skor dipadankan pada titik dan buffer.</p>
+<div class="method-tools-tag">
               Metode: Equal Interval (3 Kelas)
             </div>
-          </div>
-
-          <!-- Tahap 3 -->
-          <div class="method-card">
-            <span class="method-step-num">TAHAP 03</span>
-            <h3 class="method-title">Uji Korelasi & Validasi</h3>
-            <p class="method-desc">
-              Komparasi silang antara nilai kerapatan segmen jalan dengan tren volume kunjungan wisatawan tahunan BPS Kabupaten Jepara serta kesesuaian pola tata ruang jalan pada Perda RTRW Jepara No. 4 Tahun 2023.
-            </p>
-            <div class="method-tools-tag">
-              Validasi: BPS Jepara & RTRW 4/2023
-            </div>
-          </div>
-        </div>
-
-        <!-- Baris Spesifikasi Teknis Pemetaan -->
-        <div class="tech-details-bar">
-          <div>
-            <div class="tech-item-title">Sistem Koordinat (CRS)</div>
-            <div class="tech-item-val">EPSG:4326 (WGS 84) / Web Mercator</div>
-          </div>
-          <div>
-            <div class="tech-item-title">Aplikasi GIS</div>
-            <div class="tech-item-val">QGIS 3.28 LTR & Plugin qgis2web</div>
-          </div>
-          <div>
-            <div class="tech-item-title">Sumber Spasial</div>
-            <div class="tech-item-val">Geoportal Ina-Geoportal / OSM 2024</div>
-          </div>
-          <div>
-            <div class="tech-item-title">Data Pengunjung</div>
-            <div class="tech-item-val">BPS & Disparbud Kab. Jepara</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================
+</div>
+<!-- Tahap 3 -->
+<div class="method-card">
+<span class="method-step-num">TAHAP 03</span>
+<h3 class="method-title">Perbandingan Deskriptif</h3>
+<p class="method-desc">Perbandingan deskriptif jumlah segmen, skor relatif, dan kunjungan BPS 2024. Tidak dilakukan uji korelasi atau pengujian sebab-akibat.</p>
+<div class="method-tools-tag">Pembanding: BPS Kabupaten Jepara 2024</div>
+</div>
+</div>
+<!-- Baris Spesifikasi Teknis Pemetaan -->
+<div class="tech-details-bar">
+<div>
+<div class="tech-item-title">Sistem Koordinat (CRS)</div>
+<div class="tech-item-val">Analisis EPSG:32749; ekspor EPSG:4326; tampilan EPSG:3857</div>
+</div>
+<div>
+<div class="tech-item-title">Aplikasi GIS</div>
+<div class="tech-item-val">QGIS 2.18.18 &amp; qgis2web</div>
+</div>
+<div>
+<div class="tech-item-title">Sumber Spasial</div>
+<div class="tech-item-val">Ina-Geoportal BIG (metadata RBI/kompilasi OSM); basemap OSM</div>
+</div>
+<div>
+<div class="tech-item-title">Data Pengunjung</div>
+<div class="tech-item-val">BPS Kabupaten Jepara (2024)</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ===================================================================
        6. FOOTER
        =================================================================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4 class="footer-heading">Kajian Sistem Informasi Geografis (SIG)</h4>
-          <p class="footer-text">
-            Proyek akademik analisis spasial kuantitatif mengenai konektivitas jaringan jalan terhadap destinasi wisata pesisir di pesisir barat dan utara Kabupaten Jepara, Jawa Tengah.
-          </p>
-        </div>
-        <div class="footer-meta-block">
-          <div class="footer-meta-row">
-            <span class="footer-meta-label">Institusi:</span>
-            <span class="footer-meta-value">Universitas PGRI Semarang</span>
-          </div>
-          <div class="footer-meta-row">
-            <span class="footer-meta-label">Program Studi:</span>
-            <span class="footer-meta-value">Informatika</span>
-          </div>
-          <div class="footer-meta-row">
-            <span class="footer-meta-label">Mata Kuliah:</span>
-            <span class="footer-meta-value">Sistem Informasi Geografis (SIG)</span>
-          </div>
-          <div class="footer-meta-row">
-            <span class="footer-meta-label">Semester:</span>
-            <span class="footer-meta-value">Semester 5 (Gasal)</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>&copy; Program Studi Informatika • Universitas PGRI Semarang</div>
-        <div>Editorial Cartography & Coastal Heritage Theme • QGIS WebGIS Integration</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Script Interaktif Vanilla JS -->
-  <script src="./script.js"></script>
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div>
+<h4 class="footer-heading">Kajian Sistem Informasi Geografis (SIG)</h4>
+<p class="footer-text">Proyek akademik analisis jumlah segmen jaringan jalan dan volume kunjungan wisatawan pesisir Kabupaten Jepara.</p>
+</div>
+<div class="footer-meta-block">
+<div class="footer-meta-row">
+<span class="footer-meta-label">Institusi:</span>
+<span class="footer-meta-value">Universitas PGRI Semarang</span>
+</div>
+<div class="footer-meta-row">
+<span class="footer-meta-label">Program Studi:</span>
+<span class="footer-meta-value">Informatika</span>
+</div>
+<div class="footer-meta-row">
+<span class="footer-meta-label">Mata Kuliah:</span>
+<span class="footer-meta-value">Sistem Informasi Geografis (SIG)</span>
+</div>
+<div class="footer-meta-row">
+<span class="footer-meta-label">Semester:</span>
+<span class="footer-meta-value">Semester 5 (Gasal)</span>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<div>© Program Studi Informatika • Universitas PGRI Semarang</div>
+<div>Editorial Cartography &amp; Coastal Heritage Theme • QGIS WebGIS Integration</div>
+</div>
+</div>
+</footer>
+<!-- Script Interaktif Vanilla JS -->
+<script src="./script.js"></script>
 </body>
 </html>
